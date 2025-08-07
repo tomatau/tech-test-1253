@@ -7,11 +7,14 @@ interface RowData {
 
 export const useInitRows = (columns: ColDef[]): RowData[] => {
   return useMemo(() => {
-    return Array.from({ length: 100 }, () => {
-      const row: RowData = {}
-      columns.forEach(col => {
-        row[col.field!] = ''
-      })
+    return Array.from({ length: 100 }, (_, i) => {
+      const row: RowData = columns.reduce(
+        (row, col) => ({
+          ...row,
+          [col.field!]: col.field === 'index' ? `${i + 1}` : '',
+        }),
+        {} as RowData
+      )
       return row
     })
   }, [columns])

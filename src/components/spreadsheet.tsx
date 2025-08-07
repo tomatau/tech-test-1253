@@ -17,10 +17,11 @@ export const Spreadsheet: React.FC = () => {
         ref={gridRef}
         theme={myTheme}
         rowData={rows}
+        rowNumbers={true}
         columnDefs={columns}
         defaultColDef={{
           flex: 1,
-          minWidth: 100,
+          minWidth: 30,
           resizable: true,
         }}
       />
