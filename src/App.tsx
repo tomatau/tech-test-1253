@@ -1,9 +1,13 @@
+import { Spreadsheet } from '@/components/spreadsheet'
+import { AllCommunityModule, ModuleRegistry } from 'ag-grid-community'
 import './App.css'
+
+ModuleRegistry.registerModules([AllCommunityModule])
 
 export function App() {
   return (
     <>
-      <h1>Hello World</h1>
+      <Spreadsheet />
     </>
   )
 }
