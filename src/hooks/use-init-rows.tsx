@@ -1,7 +1,7 @@
 import type { ColDef } from 'ag-grid-community'
 import { useMemo } from 'react'
 
-interface RowData {
+export interface RowData {
   [key: string]: unknown
 }
 
