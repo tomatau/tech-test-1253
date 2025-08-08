@@ -1,0 +1,12 @@
+@keyframes flash-red {
+  from {
+    background-color: #ffcccc;
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.ag-row.negative-value {
+  animation: flash-red 0.7s ease-out;
+}

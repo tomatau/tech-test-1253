@@ -1,3 +1,4 @@
+import '../App.css'
 import {
   useBroadcastSync,
   type OnEventHandler,
@@ -13,7 +14,7 @@ import {
 import { AgGridReact } from 'ag-grid-react'
 import React, { useRef } from 'react'
 
-const myTheme = themeAlpine.withParams({ accentColor: 'red' })
+const myTheme = themeAlpine.withParams({ accentColor: 'blue' })
 
 export const Spreadsheet: React.FC = () => {
   const gridRef = useRef<AgGridReact<RowData>>(null)
@@ -70,6 +71,15 @@ export const Spreadsheet: React.FC = () => {
         getRowId={params => String(params.data.index)}
         onCellValueChanged={handleCellValueChanged}
         onGridReady={() => setTimeout(() => broadcastNewSession(), 100)}
+        rowClassRules={{
+          'negative-value': params => {
+            if (!params.data) return false
+            return Object.values(params.data).some(rawValue => {
+              const value = processValue(rawValue as string, params.api)
+              return !isNaN(Number(value)) && Number(value) < 0
+            })
+          },
+        }}
       />
     </div>
   )
