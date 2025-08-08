@@ -29,7 +29,8 @@ export const Spreadsheet: React.FC = () => {
         const rowId = node.data.index
         columns.forEach(col => {
           const cellId = `${col.field}${rowId}`
-          allData[cellId] = String(node.data![col.field!])
+          allData[cellId] =
+            node.data![col.field!] == null ? '' : String(node.data![col.field!])
         })
       }
     })
@@ -40,7 +41,7 @@ export const Spreadsheet: React.FC = () => {
   const handleBroadcastEvent: OnEventHandler = event => {
     if (!gridRef.current?.api) return
     const { api } = gridRef.current
-    let rowData: RowData[] = []
+    const rowData: RowData[] = []
     api.forEachNode(node => {
       if (node.data) {
         rowData.push(node.data)
