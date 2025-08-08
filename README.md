@@ -2,6 +2,8 @@
 
 Real-time collaborative spreadsheet using Vite, React, AG-Grid, a BroadcastChannel, a Worker and function eval hacks.
 
+[Demo video](./live-spreadsheet-demo.mp4)
+
 ## Running the Project
 
 1. Install dependencies:
