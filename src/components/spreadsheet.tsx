@@ -1,3 +1,4 @@
+import { useBroadcastSync } from '@/hooks/use-broadcast-sync'
 import { useInitColumns } from '@/hooks/use-init-columns'
 import { useInitRows } from '@/hooks/use-init-rows'
 import { processValue } from '@/services/process-value'
@@ -11,18 +12,27 @@ export const Spreadsheet: React.FC = () => {
   const gridRef = useRef<AgGridReact>(null)
   const columns = useInitColumns()
   const rows = useInitRows(columns)
-
-  const handleCellValueChanged = (
-    event: CellValueChangedEvent<typeof rows, string>
-  ) => {
-    if (!event.colDef.field) return
-
-    const { api, newValue, colDef } = event
-    const result = newValue ? processValue(newValue, api) : newValue
+  const { broadcastEvent } = useBroadcastSync(event => {
+    if (!gridRef.current?.api) return
+    const { api } = gridRef.current
 
     api.applyTransaction({
-      update: [{ ...event.data, [`${colDef.field}`]: result }],
+      update: [{ ...rows[event.rowIndex], [event.colId]: event.value }],
     })
+  })
+
+  const handleCellValueChanged = (
+    cellEvent: CellValueChangedEvent<typeof rows, string>
+  ) => {
+    if (!cellEvent.colDef.field) return
+
+    const { api, newValue, colDef, rowIndex } = cellEvent
+    const result = processValue(newValue, api)
+
+    api.applyTransaction({
+      update: [{ ...cellEvent.data, [`${colDef.field}`]: result }],
+    })
+    broadcastEvent(rowIndex!, colDef.field!, result)
   }
 
   return (

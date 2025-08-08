@@ -2,9 +2,10 @@ import { type RowData } from '@/hooks/use-init-rows'
 import { type GridApi } from 'ag-grid-community'
 
 export function processValue(
-  newValue: string,
+  newValue: string | null | undefined,
   gridApi: GridApi<RowData[]>
 ): string {
+  if (!newValue) return ''
   if (!newValue.startsWith('=')) return newValue
 
   let expression = newValue.slice(1)
