@@ -1,4 +1,5 @@
-export interface Event {
+export interface CellValueEvent {
+  type: 'cell-value'
   id: string
   previousId: string | null
   rowIndex: number
@@ -7,14 +8,20 @@ export interface Event {
   timestamp: number
 }
 
-const eventStore: { events: Event[]; eventIds: Set<string> } = {
+export interface NewSessionEvent {
+  type: 'new-session'
+}
+
+export type Event = CellValueEvent | NewSessionEvent
+
+const eventStore: { events: CellValueEvent[]; eventIds: Set<string> } = {
   eventIds: new Set(),
   events: [],
 }
 
 export const getEventStore = () => eventStore
 
-export const addEventToStore = (event: Event) => {
+export const addEventToStore = (event: CellValueEvent) => {
   eventStore.eventIds.add(event.id)
   const previousEventIndex = eventStore.events.findIndex(
     e => e.id === event.previousId
@@ -30,4 +37,5 @@ export const addEventToStore = (event: Event) => {
   }
 }
 
-export const storeHasEvent = (id: Event['id']) => eventStore.eventIds.has(id)
+export const storeHasEvent = (id: CellValueEvent['id']) =>
+  eventStore.eventIds.has(id)

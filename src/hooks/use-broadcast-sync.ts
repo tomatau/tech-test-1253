@@ -2,12 +2,13 @@ import {
   addEventToStore,
   getEventStore,
   storeHasEvent,
+  type CellValueEvent,
   type Event,
 } from '@/services/event-store'
 import { generateId } from '@/utils/generate-id'
 import { useEffect, useRef } from 'react'
 
-type OnEventHandler = (event: Event) => void
+export type OnEventHandler = (event: CellValueEvent) => void
 
 export const useBroadcastSync = (onEvent: OnEventHandler) => {
   const channelRef = useRef<BroadcastChannel>(null)
@@ -17,10 +18,19 @@ export const useBroadcastSync = (onEvent: OnEventHandler) => {
     channelRef.current = channel
 
     const handleMessage = (message: MessageEvent<Event>) => {
-      const event = message.data
-      if (!storeHasEvent(event.id)) {
-        addEventToStore(event)
-        onEvent(event)
+      if (message.data.type === 'new-session') {
+        const history = getEventStore().events
+
+        history.forEach(event => {
+          channelRef.current?.postMessage(event)
+        })
+      } else {
+        const event = message.data as CellValueEvent
+
+        if (!storeHasEvent(event.id)) {
+          addEventToStore(event)
+          onEvent(event)
+        }
       }
     }
 
@@ -31,7 +41,8 @@ export const useBroadcastSync = (onEvent: OnEventHandler) => {
 
   const broadcastEvent = (rowIndex: number, colId: string, value: string) => {
     const previousId = getEventStore().events.at(-1)?.id ?? null
-    const message: Event = {
+    const message: CellValueEvent = {
+      type: 'cell-value',
       rowIndex,
       colId,
       value,
@@ -43,5 +54,9 @@ export const useBroadcastSync = (onEvent: OnEventHandler) => {
     channelRef.current?.postMessage(message)
   }
 
-  return { broadcastEvent }
+  const broadcastNewSession = () => {
+    channelRef.current?.postMessage({ type: 'new-session' })
+  }
+
+  return { broadcastEvent, broadcastNewSession }
 }
