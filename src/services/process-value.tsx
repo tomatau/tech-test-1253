@@ -3,7 +3,7 @@ import { type GridApi } from 'ag-grid-community'
 
 export function processValue(
   newValue: string | null | undefined,
-  gridApi: GridApi<RowData[]>
+  gridApi: GridApi<RowData>
 ): string {
   if (!newValue) return ''
   if (!newValue.startsWith('=')) return newValue

@@ -4,7 +4,7 @@ export interface CellValueEvent {
   previousId: string | null
   rowIndex: number
   colId: string
-  value: string
+  rawValue: string
   timestamp: number
 }
 

@@ -39,13 +39,13 @@ export const useBroadcastSync = (onEvent: OnEventHandler) => {
     return () => channel.close()
   }, [])
 
-  const broadcastEvent = (rowIndex: number, colId: string, value: string) => {
+  const broadcastEvent = (rowIndex: number, colId: string, rawValue: string) => {
     const previousId = getEventStore().events.at(-1)?.id ?? null
     const message: CellValueEvent = {
       type: 'cell-value',
       rowIndex,
       colId,
-      value,
+      rawValue,
       previousId,
       id: generateId(),
       timestamp: Date.now(),
