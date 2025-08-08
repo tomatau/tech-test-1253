@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "bun --bun run vite",
-    "build": "tsc -b && vite build",
+    "build": "bun --bun run vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "bun --bun run vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
